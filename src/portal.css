@@ -14,3 +14,19 @@ textarea.winput{min-height:84px;padding:10px 12px;resize:vertical;line-height:1.
 @media (max-width: 700px){
   .docrow{grid-template-columns:1fr}
 }
+
+/* Numbers: the Marcellus display face draws 0 as a perfect circle (reads like the letter O).
+   Every figure uses the body face with tabular digits instead; headings keep Marcellus. */
+.kpi b,.kpis b,.bf b,.sumgrid b,.summ div.tot b,.plan .pp,.radio .rr,.gap .cd,.num-display{
+  font-family:var(--f-body);font-weight:600;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.02em}
+.kpi b{font-size:30px;line-height:1.15;margin-top:8px}
+.kpi.dark b{color:#fff}
+.kpi small{font-weight:600}
+.kpi{transition:box-shadow .15s ease,transform .15s ease}
+.kpi:hover{box-shadow:0 6px 18px rgba(14,26,43,.07)}
+.bf b{font-size:20px}
+.plan .pp{font-size:30px}
+.summ div.tot b{font-size:24px}
+.radio .rr{font-size:16px}
+.tbl td.num,.tbl th.num,.fv,.bar-in span,.mstats b{font-variant-numeric:tabular-nums}
+.av-sq,.av{font-family:var(--f-body);font-weight:600;font-variant-numeric:tabular-nums}

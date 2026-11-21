@@ -311,7 +311,7 @@ function NewCampaign({ go, me }) {
             <p className="eyebrow">4 · How long</p>
             <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 12, flexWrap: "wrap" }}>
               <input type="range" min="3" max="60" value={days} onChange={(e) => setDays(+e.target.value)} style={{ flex: 1, minWidth: 200, accentColor: "#0E1A2B" }} aria-label="Campaign days" />
-              <b style={{ fontFamily: "var(--f-display)", fontWeight: 400, fontSize: 28, minWidth: 90 }}>{days} days</b>
+              <b style={{ fontFamily: "var(--f-body)", fontWeight: 600, fontSize: 26, minWidth: 90 }}>{days} days</b>
             </div>
             <div className="wrapchips" style={{ marginTop: 10 }}>
               {[
