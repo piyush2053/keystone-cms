@@ -576,6 +576,8 @@ function evView(e) {
   const p = e.payload || {};
   const by = e.actor_kind === "system" ? "Auto-sorted by Keystone" : e.actor_name ? "by " + e.actor_name : "";
   switch (e.kind) {
+    case "details_updated":
+      return { icon: "note", t: "Lead details corrected", d: by };
     case "upload":
       return { icon: "upload", t: p.pool ? "Uploaded to the shared pool" : "Lead uploaded", d: by + (p.pool ? " · first agent to act gets it" : "") };
     case "manual_create":
@@ -726,6 +728,8 @@ export function feedLine(e) {
         {who} shared {(p.files || []).join(", ")} with {e.lead_name}
       </>
     );
+  if (e.kind === "details_updated")
+    return <>{who} corrected the details of {e.lead_name}</>;
   if (e.kind === "manual_create")
     return (
       <>
