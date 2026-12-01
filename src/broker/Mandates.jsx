@@ -374,6 +374,10 @@ function LeadDrawer({ id, mid, agents, onClose }) {
           <b>{rowMeta(l).text || "—"}</b>
         </div>
         <div>
+          <span>Location</span>
+          <b>{l.location || "Not provided"}</b>
+        </div>
+        <div>
           <span>Configuration</span>
           <b>{l.configuration || "—"}</b>
         </div>
