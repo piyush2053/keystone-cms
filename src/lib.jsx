@@ -16,15 +16,21 @@ export const BUCKETS = [
 export const B = (id) => BUCKETS.find((b) => b.id === id) || { id, label: id, c: "#7F8898" };
 export const OUTCOME = {
   connected: "Connected",
-  no_answer: "Ringing, no answer",
-  disconnected: "Rang, then disconnected",
-  waiting: "Call waiting",
+  no_answer: "Ringing",
+  disconnected: "Disconnected",
+  waiting: "Call Waiting",
+  busy: "Busy",
   not_reachable: "Not reachable",
   switched_off: "Switched off",
-  incorrect: "Incorrect number",
-  oos: "Out of service",
+  network: "Network busy / Call dropped",
+  forwarded: "Forwarded",
+  rechurn_other: "Others (not answered)",
   invalid: "Invalid number",
-  no_through: "Call didn’t go through",
+  oos: "Out of service/not in Use",
+  barred: "Incoming calls barred",
+  no_through: "Didn’t go through",
+  junk_other: "Others (number problem)",
+  incorrect: "Incorrect number",
   cancelled: "Cancelled",
 };
 export const PLAN_PERF = { none: "No", basic: "Basic", advanced: "Advanced" };
