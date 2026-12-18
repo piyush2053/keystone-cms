@@ -156,12 +156,34 @@ export function Icon({ n, s = 20, w, cls }) {
     </svg>
   );
 }
-export function Logo({ s = 28, light }) {
+/* ARC symbol: an open ring with a gold dot in its gap. Same geometry as the app and its icons
+   (fractions of the ring's diameter): stroke 0.14, dot 0.21, gap of 90° centred at 54° from 12 o'clock. */
+const MARK = (() => {
+  const size = 48,
+    sw = size * 0.14,
+    r = size / 2 - sw / 2,
+    pt = (deg) => [24 + r * Math.sin((deg * Math.PI) / 180), 24 - r * Math.cos((deg * Math.PI) / 180)].map((n) => +n.toFixed(2));
+  const [x1, y1] = pt(99),
+    [x2, y2] = pt(9),
+    [dx, dy] = pt(54);
+  return { d: `M${x1} ${y1}A${r} ${r} 0 1 1 ${x2} ${y2}`, sw, dx, dy, dr: (size * 0.21) / 2 };
+})();
+export function Logo({ s = 28, light, mono }) {
+  const ring = light ? "#F7F4ED" : "#0E1A2B";
   return (
     <svg width={s} height={s} viewBox="0 0 48 48" aria-hidden="true">
-      <path d="M9 44V26a15 15 0 0 1 30 0v18" fill="none" stroke={light ? "#F7F4ED" : "#0E1A2B"} strokeWidth="3.2" />
-      <path d="M19.4 4.2h9.2l-2.1 11h-5z" fill="#B08D57" stroke={light ? "#0E1A2B" : "#F7F4ED"} strokeWidth="1.8" strokeLinejoin="round" />
+      <path d={MARK.d} fill="none" stroke={ring} strokeWidth={MARK.sw} />
+      <circle cx={MARK.dx} cy={MARK.dy} r={MARK.dr} fill={mono ? ring : "#B08D57"} />
     </svg>
+  );
+}
+/** Symbol + "arc" wordmark (Cormorant Garamond SemiBold Italic). */
+export function Wordmark({ s = 28, light }) {
+  return (
+    <span className={"wordmark" + (light ? " light" : "")} style={{ "--wm": s + "px" }} aria-label="arc" role="img">
+      <Logo s={s} light={light} />
+      <b aria-hidden="true">arc</b>
+    </span>
   );
 }
 

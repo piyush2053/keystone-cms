@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { api, bump, useApi } from "../api";
 import { AvA, Confirm, CredBox, ErrorNote, Icon, Loading, Modal, PLAN_PERF, ago, ageFrom, fmtDate, initials, inr, toast, toastError } from "../lib";
 import Agents from "./Agents";
@@ -536,6 +536,62 @@ function Plan({ reloadMe }) {
   );
 }
 
+const mmss = (ms) => {
+  const t = Math.max(0, Math.ceil(ms / 1000));
+  return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+};
+/** Sign-in codes agents are waiting for (forgot password / user ID). The broker calls the agent and reads the code out. */
+export function LoginCodes() {
+  const { data } = useApi("broker", "/broker/login-codes");
+  const [now, setNow] = useState(Date.now());
+  const count = data?.length || 0;
+  // Count down from the server's remaining time, so a wrong computer clock does not matter.
+  const fetchedAt = useMemo(() => Date.now(), [data]);
+  useEffect(() => {
+    if (!count) return;
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [count]);
+  const endsAt = (x) => fetchedAt + x.expires_in * 1000;
+  const live = (data || []).filter((x) => endsAt(x) > now);
+  if (!live.length) return null;
+  return (
+    <section className="panel codes" aria-live="polite">
+      <div className="panel-h">
+        <div>
+          <h2>Sign-in codes</h2>
+          <p className="sub">An agent can’t sign in and is waiting for you. Call them and read out the code. Each code works once.</p>
+        </div>
+      </div>
+      {live.map((x) => (
+        <div className="flagrow" key={x.id}>
+          <AvA name={x.agent_name} />
+          <div className="fx">
+            <b>
+              {x.agent_name} · {x.reason === "user_id" ? "Forgot user ID" : "Forgot password"}
+            </b>
+            <p>
+              User ID {x.login_id}
+              {x.agent_phone ? ` · ${x.agent_phone}` : ""}
+            </p>
+            <p className="hint" style={{ margin: 0 }}>
+              Expires in {mmss(endsAt(x) - now)}
+              {x.channel === "email" ? " · also sent to your email" : ""}
+            </p>
+          </div>
+          <span className="otp" aria-label={`Code ${x.code.split("").join(" ")}`}>{x.code}</span>
+          {x.agent_phone ? (
+            <a className="btn sm line" href={`tel:${x.agent_phone.replace(/[^+\d]/g, "")}`}>
+              <Icon n="phone" s={14} />
+              Call
+            </a>
+          ) : null}
+        </div>
+      ))}
+    </section>
+  );
+}
+
 function Requests({ reloadMe }) {
   const { data, error, reload } = useApi("broker", "/broker/support");
   if (!data) return error ? <ErrorNote error={error} retry={reload} /> : <Loading />;
@@ -545,11 +601,13 @@ function Requests({ reloadMe }) {
     reloadMe();
   };
   return (
+    <>
+    <LoginCodes />
     <section className="panel">
       <div className="panel-h">
         <div>
           <h2>Requests from agents</h2>
-          <p className="sub">Password resets and messages agents send from the app’s Contact us.</p>
+          <p className="sub">Messages agents send from the app’s Contact us, and password resets from older app versions.</p>
         </div>
       </div>
       {data.length ? (
@@ -589,6 +647,7 @@ function Requests({ reloadMe }) {
         <p className="empty-w">No requests.</p>
       )}
     </section>
+    </>
   );
 }
 

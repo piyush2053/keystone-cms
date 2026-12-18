@@ -872,3 +872,15 @@ h2{font-size:21px;color:var(--ink)}
 body.r-broker,body.r-developer{background:var(--ivory)}
 body.r-portal{background:#0E1A2B}
 @media (max-width:1360px){.dockbtn{display:none}}
+
+/* ARC wordmark: symbol + "arc" in Cormorant Garamond SemiBold Italic (brand sheet).
+   --wm is the symbol size; the letters' x-height is centred on the ring. */
+span.wordmark{display:inline-flex;align-items:center;gap:calc(var(--wm) * .42);color:var(--navy);line-height:1}
+span.wordmark.light{color:var(--ivory)}
+span.wordmark > svg{flex:none}
+span.wordmark > b{display:inline-block;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:calc(var(--wm) * 1.65);letter-spacing:0;line-height:1;margin:0;padding-right:.06em;transform:translateY(-.125em);color:inherit}
+
+/* Sign-in code an agent is waiting for: large, spaced digits the broker reads out on a call. */
+.codes .otp{font-family:"DM Mono",ui-monospace,monospace;font-size:26px;font-weight:500;letter-spacing:.28em;padding:6px 6px 6px 14px;border-radius:12px;background:var(--gold-tint,#F4ECDD);color:var(--navy);align-self:center;white-space:nowrap;user-select:all}
+.codes .flagrow{align-items:center}
+.codes .flagrow .btn{align-self:center}

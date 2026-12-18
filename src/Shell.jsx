@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { api, login, logout, useLive } from "./api";
-import { Icon, Logo, initials, Toasts } from "./lib";
+import { Icon, Logo, Wordmark, initials, Toasts } from "./lib";
 
 const LABEL = { broker: "for Brokers", developer: "for Developers", owner: "Owner console" };
 // The landing page is the sign-in: one tab for brokers, one for developers.
@@ -47,9 +47,8 @@ export function WebShell({ kind, nav, page, go, user, crumb, right, children, on
     <div className="web">
       <aside className="side">
         <div className="side-brand">
-          <Logo s={34} light />
           <div>
-            <b>Keystone</b>
+            <Wordmark s={24} light />
             <small>{LABEL[kind]}</small>
           </div>
         </div>
@@ -119,8 +118,7 @@ export function WebLogin({ kind, title, lede, onSignIn, idLabel = "User ID", for
           <path d="M180 560V288a100 100 0 0 1 200 0v272" stroke="#B08D57" strokeOpacity=".1" />
         </svg>
         <div style={{ display: "flex", alignItems: "center", gap: 12, position: "relative" }}>
-          <Logo s={40} light />
-          <b style={{ fontFamily: "var(--f-display)", fontWeight: 400, fontSize: 26, letterSpacing: ".06em" }}>Keystone</b>
+          <Wordmark s={30} light />
           <span className="gtag" style={{ margin: "0 0 0 6px", color: "var(--gold-2)", fontSize: 12, letterSpacing: ".14em", textTransform: "uppercase" }}>
             {LABEL[kind]}
           </span>

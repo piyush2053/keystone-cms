@@ -1,4 +1,5 @@
 import { useApi } from "../api";
+import { LoginCodes } from "./Profile";
 import { Art, AvA, BarIn, ErrorNote, Icon, Loading, feedIcon, feedLine, feedTone, firstName, fmtLong, fmtTime, greetWord, num, pct } from "../lib";
 
 const FLAG_TAG = { pace: "Pace", connect: "Connects", overdue: "Follow-ups", junk: "Data", idle: "Idle", untouched: "Fresh" };
@@ -149,6 +150,7 @@ export default function Home({ me, go }) {
           </section>
         </div>
         <div className="stack">
+          <LoginCodes />
           {data.pending_launches ? (
             <button className="cta-card" onClick={() => go("launches")}>
               <span className="ci">
@@ -172,7 +174,7 @@ export default function Home({ me, go }) {
                 <b>
                   {data.open_support} request{data.open_support > 1 ? "s" : ""} from your agents
                 </b>
-                <span>Password resets and messages from the app</span>
+                <span>Sign-in codes and messages from the app</span>
               </div>
               <Icon n="chevR" s={20} />
             </button>
