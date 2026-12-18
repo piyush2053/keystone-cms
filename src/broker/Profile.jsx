@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { api, bump, useApi } from "../api";
 import { AvA, Confirm, CredBox, ErrorNote, Icon, Loading, Modal, PLAN_PERF, ago, ageFrom, fmtDate, initials, inr, toast, toastError } from "../lib";
 import Agents from "./Agents";
@@ -543,10 +543,15 @@ const mmss = (ms) => {
 /** Sign-in codes agents are waiting for (forgot password / user ID). The broker calls the agent and reads the code out. */
 export function LoginCodes() {
   const { data } = useApi("broker", "/broker/login-codes");
-  const [now, setNow] = useState(Date.now());
-  const count = data?.length || 0;
+  const [now, setNow] = useState(() => Date.now());
   // Count down from the server's remaining time, so a wrong computer clock does not matter.
-  const fetchedAt = useMemo(() => Date.now(), [data]);
+  const [fetchedAt, setFetchedAt] = useState(() => Date.now());
+  useEffect(() => {
+    const t = Date.now();
+    setFetchedAt(t);
+    setNow(t);
+  }, [data]);
+  const count = data?.length || 0;
   useEffect(() => {
     if (!count) return;
     const t = setInterval(() => setNow(Date.now()), 1000);
